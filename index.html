@@ -213,6 +213,23 @@
 
     .step-content li { margin-bottom: 6px; }
 
+    .step-img {
+      margin-top: 14px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+    }
+    .step-img img {
+      width: 100%;
+      display: block;
+    }
+    .step-img figcaption {
+      font-size: 12px;
+      color: #666;
+      padding: 6px 10px;
+      background: #141414;
+    }
+
     /* Table */
     .table-wrap { overflow-x: auto; margin: 20px 0; }
 
@@ -477,6 +494,10 @@
             <div class="step-content">
               <h4>公式サイトにアクセスする</h4>
               <p><a href="https://systeme.io/" target="_blank" rel="noopener">https://systeme.io</a> を開く。画面右上の言語表示を確認し、「JP（日本語）」を選択する。</p>
+              <figure class="step-img">
+                <img src="images/note_signup_01.png" alt="サイトトップ・言語設定">
+                <figcaption>画面右上で言語を「JP」に切り替える</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -485,6 +506,10 @@
             <div class="step-content">
               <h4>メールアドレスで登録する</h4>
               <p>トップページの入力欄にメールアドレスを入力 →「ここをクリック」ボタンを押す。</p>
+              <figure class="step-img">
+                <img src="images/note_signup_02.png" alt="メールアドレス入力">
+                <figcaption>トップページのメールアドレス入力欄</figcaption>
+              </figure>
               <div class="warning-box">
                 <strong>ポイント：</strong> ビジネス用メールアドレスで登録することを推奨。後から変更すると手間がかかります。
               </div>
@@ -496,6 +521,10 @@
             <div class="step-content">
               <h4>認証メールを確認する</h4>
               <p>登録したメールアドレスに確認メールが届くので、メール内のリンクをクリックして認証を完了させる。</p>
+              <figure class="step-img">
+                <img src="images/note_signup_03.png" alt="確認メール">
+                <figcaption>届いた確認メールのリンクをクリック</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -510,7 +539,15 @@
                   <tr><td>パスワード</td><td>10文字以上・大文字・小文字・数字・記号を各1つ以上</td></tr>
                 </table>
               </div>
-              <p>「保存」をクリック → ダッシュボードに自動遷移すれば登録完了。</p>
+              <figure class="step-img">
+                <img src="images/note_signup_04.png" alt="名前・パスワード設定">
+                <figcaption>表示名とパスワードを入力して保存</figcaption>
+              </figure>
+              <p style="margin-top:12px;">「保存」をクリック → ダッシュボードに自動遷移すれば登録完了。</p>
+              <figure class="step-img">
+                <img src="images/note_signup_05.png" alt="登録完了・ダッシュボード">
+                <figcaption>ダッシュボードに遷移すれば登録完了</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -522,7 +559,12 @@
 
         <p>ログイン後のダッシュボードはカード形式で主要情報が並んでいます。</p>
 
-        <div class="table-wrap">
+        <figure class="step-img">
+          <img src="images/note_dash_01.png" alt="ダッシュボード全体">
+          <figcaption>ログイン後のダッシュボード</figcaption>
+        </figure>
+
+        <div class="table-wrap" style="margin-top:16px;">
           <table>
             <tr><th>表示エリア</th><th>内容</th></tr>
             <tr><td>上部カード</td><td>購読者数・売上などの概要</td></tr>
@@ -531,7 +573,11 @@
           </table>
         </div>
 
-        <p>言語が日本語になっていない場合は、画面右上のアイコン →「設定」→ 言語を「日本語」に変更して保存する。</p>
+        <p style="margin-top:14px;">言語が日本語になっていない場合は、画面右上のアイコン →「設定」→ 言語を「日本語」に変更して保存する。</p>
+        <figure class="step-img">
+          <img src="images/ja_profile_settings.png" alt="プロフィール設定画面">
+          <figcaption>設定画面で言語が「日本語」になっているか確認する</figcaption>
+        </figure>
       </div>
 
       <!-- STEP 3 -->
@@ -556,7 +602,11 @@
                 <li>「送信者メールアドレス」欄にメールアドレスを入力して認証</li>
                 <li>「送信者名」を入力（例：ペスハム）して保存</li>
               </ul>
-              <div class="warning-box">
+              <figure class="step-img">
+                <img src="images/ja_email_settings.png" alt="Eメール設定画面">
+                <figcaption>設定→Eメールで送信者情報を入力する</figcaption>
+              </figure>
+              <div class="warning-box" style="margin-top:12px;">
                 <strong>注意：</strong> GmailなどのフリーメールはSPF/DKIM認証ができないため非推奨。独自ドメインのメールアドレスを使うとメール到達率が上がります。
               </div>
             </div>
@@ -574,7 +624,11 @@
             <div class="step-content">
               <h4>ファネルを新規作成する</h4>
               <p>左サイドバー「サイト」→「セールスファネル」→「作成」ボタンをクリック。</p>
-              <div class="table-wrap">
+              <figure class="step-img">
+                <img src="images/ja_funnel_menu.png" alt="ファネルメニュー">
+                <figcaption>左サイドバー「サイト」→「セールスファネル」</figcaption>
+              </figure>
+              <div class="table-wrap" style="margin-top:12px;">
                 <table>
                   <tr><th>設定項目</th><th>入力内容</th></tr>
                   <tr><td>ファネル名</td><td>分かりやすい名前（例：メルマガ登録ファネル）</td></tr>
@@ -582,6 +636,10 @@
                   <tr><td>通貨</td><td>「日本円（JPY）」を選択</td></tr>
                 </table>
               </div>
+              <figure class="step-img">
+                <img src="images/ja_funnel_create.png" alt="ファネル新規作成">
+                <figcaption>ファネル名・目的・通貨を設定して「作成」</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -594,6 +652,14 @@
                 <li>テンプレート一覧から好みのデザインを選ぶ</li>
                 <li>ページ名とURLパスを設定して編集画面へ進む</li>
               </ul>
+              <figure class="step-img">
+                <img src="images/note_optin_01.png" alt="テンプレート選択">
+                <figcaption>オプトインページのテンプレートを選ぶ</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/ja_funnel_template.png" alt="テンプレート一覧">
+                <figcaption>日本語対応のテンプレートが複数用意されている</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -606,14 +672,26 @@
                 <li>見出し・本文テキストはクリックでその場編集できる</li>
                 <li>フォントサイズ・幅・配置も自由に調整可能</li>
               </ul>
-              <div class="table-wrap">
+              <figure class="step-img">
+                <img src="images/note_optin_02.png" alt="ページ編集中">
+                <figcaption>テキストやレイアウトをその場で編集できる</figcaption>
+              </figure>
+              <div class="table-wrap" style="margin-top:12px;">
                 <table>
                   <tr><th>変更箇所</th><th>変更内容の例</th></tr>
                   <tr><td>メールアドレス入力欄</td><td>「メールアドレスを入力してください」</td></tr>
                   <tr><td>送信ボタンのテキスト</td><td>「無料で受け取る」「登録する」など</td></tr>
                 </table>
               </div>
-              <p>編集が終わったら右上「保存」→「ページを離れる」でファネル一覧に戻る。</p>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/note_optin_03.png" alt="フォーム・ボタン編集">
+                <figcaption>フォームのプレースホルダーとボタンテキストを日本語に変更する</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/note_optin_04.png" alt="完成したオプトインページ例">
+                <figcaption>完成したオプトインページの例</figcaption>
+              </figure>
+              <p style="margin-top:12px;">編集が終わったら右上「保存」→「ページを離れる」でファネル一覧に戻る。</p>
             </div>
           </div>
         </div>
@@ -629,6 +707,10 @@
             <div class="step-content">
               <h4>テンプレートを選ぶ</h4>
               <p>ファネル内の「ありがとうございます」ページ → テンプレートを選択 → ページ名とパスを設定。</p>
+              <figure class="step-img">
+                <img src="images/note_thankyou_01.png" alt="サンキューページ設定">
+                <figcaption>ファネル内の「ありがとうございます」ページを選択する</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -637,6 +719,10 @@
             <div class="step-content">
               <h4>レイアウトを整える</h4>
               <p>不要なブロックやテキストを削除してシンプルにまとめる。「登録ありがとうございます。まもなくメールが届きます。」程度で十分です。</p>
+              <figure class="step-img">
+                <img src="images/note_thankyou_02.png" alt="サンキューページ編集">
+                <figcaption>シンプルにまとめるのがポイント</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -650,6 +736,14 @@
                 <li>雲アイコンからPDFをアップロード → 進捗100%で「入れる」をクリック</li>
                 <li>「保存」で完了</li>
               </ul>
+              <figure class="step-img">
+                <img src="images/note_thankyou_03.png" alt="ダウンロードボタン設定">
+                <figcaption>PDFのアップロードとダウンロードボタンの設定</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/note_thankyou_04.png" alt="サンキューページ完成例">
+                <figcaption>完成したサンキューページの例</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -684,7 +778,11 @@
             <div class="step-content">
               <h4>ファネルの自動化ルールを開く</h4>
               <p>作成したファネルを開く →「ルールを追加」ボタンをクリック。</p>
-              <div class="highlight-box">
+              <figure class="step-img">
+                <img src="images/note_auto_01.png" alt="自動化ルール画面">
+                <figcaption>ファネル内の「ルールを追加」ボタン</figcaption>
+              </figure>
+              <div class="highlight-box" style="margin-top:12px;">
                 <p>ファネル内から設定するのが初心者には分かりやすいです。メニューの「自動化」→「ルール」からでも設定できますが、ファネル内からの方がトリガーが自動で絞り込まれます。</p>
               </div>
             </div>
@@ -695,6 +793,10 @@
             <div class="step-content">
               <h4>トリガーを設定する</h4>
               <p>「ファネル　ステップフォーム登録済み」を選択 → 対象のファネルとステップを確認する。</p>
+              <figure class="step-img">
+                <img src="images/note_auto_02.png" alt="トリガー設定">
+                <figcaption>トリガー：「ファネル ステップフォーム登録済み」を選択</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -723,6 +825,22 @@
                 <li>PDFを添付する場合は添付ファイル欄からアップロード</li>
                 <li>ルール全体を保存して完了</li>
               </ul>
+              <figure class="step-img">
+                <img src="images/note_auto_03.png" alt="アクション設定">
+                <figcaption>「＋」ボタンからアクションを追加する</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/note_auto_04.png" alt="メール内容設定">
+                <figcaption>送信者・件名・本文を入力する</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/ja_mail_activate.png" alt="有効化・保存">
+                <figcaption>設定完了後、ルールを有効化して保存</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/note_auto_05.png" alt="設定完了確認">
+                <figcaption>自動化ルールが有効になった状態</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -740,6 +858,10 @@
             <div class="step-content">
               <h4>ニュースレターを作成する</h4>
               <p>左サイドバー「メール」→「ニュースレター」→「作成」</p>
+              <figure class="step-img">
+                <img src="images/ja_campaign_menu.png" alt="メールメニュー">
+                <figcaption>左サイドバー「メール」→「ニュースレター」</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -753,6 +875,14 @@
                 <li>送信日時を選択（分の指定は15分刻み）</li>
                 <li><strong>タグを選択</strong>（必須）して設定を確定</li>
               </ul>
+              <figure class="step-img">
+                <img src="images/ja_campaign_settings.png" alt="キャンペーン設定">
+                <figcaption>送信日時とタグを設定する</figcaption>
+              </figure>
+              <figure class="step-img" style="margin-top:10px;">
+                <img src="images/ja_email_edit.png" alt="メール編集画面">
+                <figcaption>件名・本文の編集画面</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -783,6 +913,18 @@
         <div class="highlight-box">
           <p>すべて正常に動作すれば「はじめてのメルマガ」完成です。</p>
         </div>
+        <figure class="step-img" style="margin-top:16px;">
+          <img src="images/note_test_01.png" alt="動作確認①">
+          <figcaption>テスト用メールアドレスで実際に登録してみる</figcaption>
+        </figure>
+        <figure class="step-img" style="margin-top:10px;">
+          <img src="images/note_test_02.png" alt="動作確認②">
+          <figcaption>サンキューページへの遷移を確認</figcaption>
+        </figure>
+        <figure class="step-img" style="margin-top:10px;">
+          <img src="images/note_test_03.png" alt="動作確認③">
+          <figcaption>自動メールが届いているか確認する</figcaption>
+        </figure>
       </div>
 
       <!-- トラブルシューティング -->
