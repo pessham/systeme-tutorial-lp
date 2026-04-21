@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systeme.ioでメルマガを始めよう | ペスハム</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0d0d0d;
+      color: #e8e8e8;
+      font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    a { color: #7ec8e3; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #111 0%, #1a1a2e 100%);
+      border-bottom: 1px solid #222;
+      padding: 48px 0 40px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #7ec8e3;
+      color: #0d0d0d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    header h1 span {
+      color: #7ec8e3;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* Video */
+    .video-section {
+      padding: 48px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .video-section h2 {
+      font-size: 18px;
+      margin-bottom: 24px;
+      color: #ccc;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .video-placeholder .play-icon {
+      font-size: 48px;
+      color: #333;
+    }
+
+    /* Article */
+    .article {
+      padding: 56px 0;
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7ec8e3;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section h2 {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 32px 0 12px;
+      color: #ccc;
+      padding-left: 12px;
+      border-left: 3px solid #7ec8e3;
+    }
+
+    .section p {
+      color: #ccc;
+      margin-bottom: 16px;
+    }
+
+    .highlight-box {
+      background: #111a24;
+      border: 1px solid #1e3a4a;
+      border-left: 4px solid #7ec8e3;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+    }
+
+    .highlight-box strong {
+      color: #7ec8e3;
+    }
+
+    /* Steps */
+    .steps {
+      counter-reset: step;
+      margin: 24px 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      counter-increment: step;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: #7ec8e3;
+      color: #0d0d0d;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e8e8e8;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .step-link {
+      display: inline-block;
+      font-size: 13px;
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 6px 14px;
+      color: #7ec8e3;
+      margin-top: 4px;
+    }
+
+    .step-link:hover {
+      background: #222244;
+      text-decoration: none;
+    }
+
+    /* 明鏡 CTA */
+    .meikyo-cta {
+      background: linear-gradient(135deg, #111a24 0%, #0d1a2e 100%);
+      border: 1px solid #1e3a4a;
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      margin: 48px 0;
+    }
+
+    .meikyo-cta .cta-label {
+      font-size: 12px;
+      color: #7ec8e3;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .meikyo-cta h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: none;
+      padding: 0;
+      color: #e8e8e8;
+    }
+
+    .meikyo-cta p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 24px;
+    }
+
+    .btn-meikyo {
+      display: inline-block;
+      background: #7ec8e3;
+      color: #0d0d0d;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 36px;
+      border-radius: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-meikyo:hover {
+      opacity: 0.85;
+      text-decoration: none;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: #1e1e1e;
+      margin: 40px 0;
+    }
+
+    /* Profile */
+    .profile {
+      background: #111;
+      border-radius: 12px;
+      padding: 32px;
+      margin: 48px 0;
+      border: 1px solid #1e1e1e;
+    }
+
+    .profile h3 {
+      font-size: 16px;
+      color: #7ec8e3;
+      margin-bottom: 12px;
+      border: none;
+      padding: 0;
+    }
+
+    .profile p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #1e1e1e;
+      padding: 32px 0;
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .step { gap: 14px; }
+      .meikyo-cta { padding: 28px 20px; }
+      .profile { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="tag">メルマガ登録特典</div>
+      <h1>Systeme.ioで<span>メルマガ</span>を<br>始めよう</h1>
+      <p class="subtitle">ペスハムが実際に使っている無料ツールで<br>あなただけのリストを育てる方法</p>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Video -->
+    <div class="video-section">
+      <h2>まずは動画で全体像をつかもう</h2>
+      <div class="video-wrapper">
+        <!-- 動画URLが決まったら以下のコメントを外してURLを差し替えてください -->
+        <!-- <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe> -->
+        <div class="video-placeholder">
+          <div class="play-icon">▶</div>
+          <div>動画準備中</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article">
+
+      <!-- Section 1: なぜメルマガなのか -->
+      <div class="section">
+        <div class="section-label">Why Newsletter</div>
+        <h2>なぜ今、メルマガが大事なのか</h2>
+
+        <p>SNSのフォロワーは、プラットフォームのものです。</p>
+
+        <p>Twitterのアルゴリズムが変わった、Instagramの仕様が変わった、TikTokが規制された——そのたびに「また一から」となるのは、自分がコントロールできない場所に全てを置いているからです。</p>
+
+        <p>僕自身、NFTプロジェクト「めたばっち」でブームを経験しました。1次販売10ETH、2次流通160ETH。でもブームが落ち着いたとき、フォロワーはいるのに次の一手をゼロから始めなければいけない感覚がありました。</p>
+
+        <p>あのとき「自分のメディア」を持っていたら、と強く思いました。</p>
+
+        <div class="highlight-box">
+          <p>メールリストは<strong>自分のもの</strong>です。プラットフォームが変わっても、アルゴリズムが変わっても、あなたのリストは残ります。SNSは「出会いの場所」、メルマガは「関係を深める場所」。この二段構えが、長く届け続ける構造です。</p>
+        </div>
+
+        <h3>リストマーケティングという考え方</h3>
+
+        <p>マーケティングの教材「明鏡」で、この考え方をより体系的に学びました。</p>
+
+        <p>リストマーケティングとは、「自分と関係を築いた人のリストを育て、信頼が積み上がった先に届ける」という設計です。いきなり売らない。まず届ける。届け続けることで信頼が生まれ、信頼があるから買ってもらえる。</p>
+
+        <p>SNSの投稿は流れていきますが、メルマガは届いた瞬間に相手のメールボックスに入ります。開封するかどうかは相手次第ですが、「届く」という行為そのものが、信頼の積み上げになっています。</p>
+
+        <div class="highlight-box">
+          <p><strong>ファネルのイメージ：</strong><br>
+          SNSで知ってもらう → メルマガに登録してもらう → メルマガで信頼を育てる → 届けたいものを届ける。この流れを設計することが、長く続くマーケティングの基本です。</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Section 2: Systeme.ioとは -->
+      <div class="section">
+        <div class="section-label">About Tool</div>
+        <h2>Systeme.ioとは？</h2>
+
+        <p><a href="https://systeme.io/" target="_blank" rel="noopener">Systeme.io</a>は、メルマガ・ステップメール・LP・決済・オンラインコースをまとめて管理できるオールインワンのマーケティングツールです。</p>
+
+        <p>無料プランでも以下が使えます：</p>
+
+        <div class="highlight-box">
+          <p>
+            ✓ コンタクト（読者リスト）最大2,000件<br>
+            ✓ メールマガジン（ニュースレター）無制限送信<br>
+            ✓ ステップメール（オートメーション）1キャンペーン<br>
+            ✓ ランディングページ 無制限<br>
+            ✓ 決済ページ 1つ
+          </p>
+        </div>
+
+        <p>始めるためのコストがゼロ。まず試してみるには十分な機能です。</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Section 3: 設定の手順 -->
+      <div class="section">
+        <div class="section-label">Tutorial</div>
+        <h2>設定の手順：5ステップで始める</h2>
+
+        <div class="steps">
+
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>アカウントを作成する</h4>
+              <p>Systeme.ioにアクセスして、メールアドレスで無料登録します。クレジットカード不要です。</p>
+              <a class="step-link" href="https://systeme.io/" target="_blank" rel="noopener">→ Systeme.io 公式サイト</a>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>登録フォームを作る</h4>
+              <p>ダッシュボードの「ファネル」からオプトインフォームを作成します。読者が名前とメールを入力して登録できる入口です。</p>
+              <p>フォームができたら、URLをSNSやブログに貼るだけで登録受付が始まります。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>ステップメール（オートメーション）を設定する</h4>
+              <p>「オートメーション」からキャンペーンを作成し、登録後に自動で送られるメールを設定します。</p>
+              <p>1通目は登録直後、2通目は翌日、3通目は3日後……という形で、自動的に届きます。無料プランでは1キャンペーンまで作成可能です。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>ニュースレター（手動配信）を送る</h4>
+              <p>「メール」→「ニュースレター」から、全読者に手動でメールを送れます。単発の告知・最新情報・日々の発信に使います。</p>
+              <p>「送信者名」「件名」「プレビューテキスト」の3点を毎回設定するのがポイントです。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>読者リストを育てていく</h4>
+              <p>登録フォームのURLをSNSプロフィール、ブログ記事、YouTube概要欄などに設置します。</p>
+              <p>最初はゼロからのスタートです。でも1人登録されるたびに、「プラットフォームに依存しない関係」が1本増えていく。それがリストマーケティングの本質です。</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Section 4: 続けるために -->
+      <div class="section">
+        <div class="section-label">Keep Going</div>
+        <h2>続けるために大事なこと</h2>
+
+        <p>ツールの設定は1日でできます。でも、メルマガを続けることの方が何倍も難しい。</p>
+
+        <p>発信を始めてすぐに反応が来ることはほとんどないです。登録者がなかなか増えない、開封率が低い、反応がない——そういう「無風の時間」が必ずあります。</p>
+
+        <p>でもその時間は、積み上がっています。信頼が育つには時間がかかる。リストが100人になるまでの時間は、101人目以降の全ての関係の土台になります。</p>
+
+        <div class="highlight-box">
+          <p>明鏡で学んだことのひとつが、<strong>「届く数より届く深さ」</strong>という考え方です。100人にうっすら届くより、10人に深く届く方が、信頼が生まれ、動いてくれる人が出てくる。焦らず、深く届け続けることがリストマーケティングの核心です。</p>
+        </div>
+
+        <h3>何を書けばいいか迷ったら</h3>
+
+        <p>メルマガに書くことは、「役に立つ情報」じゃなくていいです。</p>
+
+        <p>自分が最近感じたこと、体験したこと、気づいたこと——それを正直に書く。「この人はこういう人だ」という積み上げが、信頼になります。情報より、人格が伝わる文章の方が、長く読まれます。</p>
+      </div>
+
+      <!-- 明鏡 CTA -->
+      <div class="meikyo-cta">
+        <div class="cta-label">RECOMMENDED</div>
+        <h3>リストマーケティングをもっと深く学ぶなら</h3>
+        <p>ファネル設計・未顧客理解・ベネフィット訴求……<br>届ける技術を体系的に学べる教材です。<br>このチュートリアルで得た知識の、次の一歩として。</p>
+        <a class="btn-meikyo" href="https://brmk.io/97jva8" target="_blank" rel="noopener">明鏡を見てみる →</a>
+      </div>
+
+      <!-- Profile -->
+      <div class="profile">
+        <h3>▶ ペスハムについて</h3>
+        <p>一橋大→東京ガス10年→NFT/Web3→コーチング→AI研修→長野で車中泊しながら地方創生中。NFTプロジェクト「めたばっち」では1次販売10ETH・2次流通160ETH（約4000万円）を経験。既存のレールを外れることに興味がある人に、AIとマーケティングを武器として届けています。</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© ペスハム. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
